@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RobLens - companion app for ROB RUN</title>
+<meta name="description" content="Open your bag in ROB RUN and RobLens marks what to keep and what to sell. Free, for Windows.">
+<meta property="og:title" content="RobLens for ROB RUN"><meta property="og:description" content="Open your bag and see what to keep and what to sell."><meta property="og:image" content="https://roblens-app.github.io/roblens-releases/img/share.jpg">
+<meta name="theme-color" content="#211f1d"><link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:B;src:url(img/BarlowCondensed-BlackItalic.ttf);font-display:swap}
+:root{--keep:#c5fb33;--sell:#ff5c35;--gear:#7cc4ff;--gold:#d9a45b;--card:#2b2825;--line:#3d3832;--sand:#e8e2d6;--dim:#b3a998}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#211f1d;color:var(--sand);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+.w{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+h1,h2,h3{font-family:B,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;color:#fff;margin:0;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(48px,6.4vw,84px)}h2{font-size:clamp(36px,4.2vw,54px)}h3{font-size:24px}
+p{margin:14px 0 0;text-wrap:pretty}a{color:var(--gold)}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+nav{display:flex;align-items:center;gap:28px;padding-top:22px;padding-bottom:22px}nav .logo{display:flex;align-items:center;gap:12px;margin-right:auto;font:28px/1 B,sans-serif;text-transform:uppercase;color:#fff;text-decoration:none}nav img{width:38px;border-radius:9px}nav a{color:var(--sand);text-decoration:none}nav a:hover{color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding-top:32px;padding-bottom:88px}
+.hero p{font-size:20px;max-width:30em}.soon{display:inline-block;margin-top:28px;padding:12px 18px;border:1px solid var(--gold);border-radius:8px;color:var(--gold);font-weight:600}
+.bag{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden}.bag .on{position:absolute;inset:0;transition:opacity .18s}.bag.off .on{opacity:0}
+.under{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:16px}
+.sw{display:flex;align-items:center;gap:12px;min-height:44px;margin-right:auto;padding:0;border:0;background:none;color:#fff;font:600 17px "Segoe UI",system-ui,sans-serif;cursor:pointer}.sw i{position:relative;width:52px;height:28px;border-radius:14px;background:#5a534a;transition:background .18s}.sw i::after{content:"";position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .18s}.sw[aria-checked=true] i{background:var(--keep)}.sw[aria-checked=true] i::after{transform:translateX(24px);background:#1a1f08}
+.k{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--dim)}.k::before{content:"";width:14px;height:14px;border:2px solid var(--c);border-radius:3px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:56px;align-items:center}.row.r{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.row.r .pic{order:-1}.row+.row{margin-top:96px}
+.pic{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#211f1d}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}.board{margin-top:36px}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:56px}dl{margin:0}dt{font-weight:600;font-size:19px;color:#fff}dd{margin:6px 0 28px;max-width:40em}dd:last-child{margin-bottom:0}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--dim);font-size:15px}footer a{margin-right:24px}
+@media(max-width:860px){.hero,.row,.row.r,.two,.faq{grid-template-columns:minmax(0,1fr);gap:28px}.row.r .pic{order:0}.row+.row{margin-top:64px}section{padding:60px 0}.hero{padding-top:12px;padding-bottom:60px}nav{gap:18px}.w{padding-left:18px;padding-right:18px}.scroll{overflow-x:auto}.scroll img{width:760px;max-width:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<nav class="w"><a class="logo" href="#top"><img src="img/icon.png" alt="">RobLens</a><a href="#features">Features</a><a href="#questions">Questions</a></nav>
+<main id="top">
+<div class="w hero">
+  <div><h1>Keep it or sell it?</h1><p>Open your bag in ROB RUN and RobLens marks every item. You see what your collections need, and what the Fence pays for the rest.</p><span class="soon">Free Overwolf version in the works</span></div>
+  <div><div class="bag" id="bag"><img src="img/bag_off.webp" width="1040" height="990" alt="A bag full of loot in ROB RUN"><img class="on" src="img/bag_on.webp" width="1040" height="990" alt="The same bag with a coloured frame on every item"></div>
+  <div class="under"><button class="sw" id="sw" role="switch" aria-checked="true"><i></i>RobLens</button><span class="k" style="--c:var(--keep)">Keep</span><span class="k" style="--c:var(--sell)">Sell, with the price</span><span class="k" style="--c:var(--gear)">Your gear</span></div></div>
+</div>
+<section id="features"><div class="w">
+  <div class="row"><div><h2>See what’s ready to pack</h2><p>Scan your safes once. RobLens remembers what’s in them and shows which sets are complete, what they pay, and which item you’re one short of.</p></div><div class="pic scroll"><img loading="lazy" src="img/stock.webp" width="1208" height="640" alt="Stock page showing nine sets ready to pack for 2.75 million dollars"></div></div>
+  <div class="row r"><div><h2>Know where to look</h2><p>Pick a building to see the set items it can drop, the key you need and how many drills to bring.</p></div><div class="pic scroll"><img loading="lazy" src="img/map.webp" width="1208" height="999" alt="City page with a list of buildings, a map and the details of the Gas Station"></div></div>
+  <div class="row"><div><h2>Bring enough decoders</h2><p>Tap what’s on the plot. RobLens adds up its defence and tells you how many decoders the raid takes.</p></div><div class="pic scroll"><img loading="lazy" src="img/raid.webp" width="1208" height="900" alt="Raid page adding up the defence of four buildings"></div></div>
+</div></section>
+<section><div class="w two"><div><h2>Don’t leave the Grow Room waiting</h2><p>Start a timer for anything running at your base. A small alert shows in the game when it’s done.</p></div><div class="pic"><img loading="lazy" src="img/timers.webp" width="596" height="332" alt="Timers: the Grow Room is ready, a crate and the freezer are still running"></div></div></section>
+<section><div class="w"><h2>Got a second screen?</h2><p style="max-width:40em">Put the Live board on it. It shows the stores worth a visit for the sets you’re closest to finishing, next to your timers and your last bag.</p><div class="pic board scroll"><img loading="lazy" src="img/board.webp" width="1480" height="1040" alt="Live board with the time left in the city, stores worth a visit, the last bag and a map"></div></div></section>
+<section id="questions"><div class="w faq"><h2>Questions</h2><dl>
+  <dt>What does it cost?</dt><dd>The Overwolf version is free. Ads pay for it. They sit in the app’s own windows and menus, and beside your bag while you’re at your base. There’s no ad over the game during a run.</dd>
+  <dt>Does it play for me?</dt><dd>No. RobLens reads your screen and shows you what it found. It never clicks or types in the game, reads the game’s memory or changes its files.</dd>
+  <dt>Is it allowed?</dt><dd>RobLens is fan-made, and Kefir, the makers of ROB RUN, haven’t approved it. Their terms forbid software they haven’t approved, so using it is at your own risk.</dd>
+  <dt>What happens to what it reads?</dt><dd>Your bag, safes and timers stay on your PC. Overwolf handles the ads and the information that goes with them. The <a href="privacy.html">privacy policy</a> has the details.</dd>
+  <dt>When can I get it?</dt><dd>We’re preparing it for Overwolf’s review. The download link will be here once it’s approved.</dd>
+</dl></div></section>
+</main>
+<footer><div class="w"><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy policy</a><a href="https://github.com/roblens-app/roblens-releases/issues">Get help</a><p>RobLens isn’t made by or linked to Kefir. ROB RUN and its artwork belong to their owners.</p></div></footer>
+<script>const s=document.getElementById('sw'),b=document.getElementById('bag');s.onclick=()=>{const on=s.getAttribute('aria-checked')!=='true';s.setAttribute('aria-checked',on);b.classList.toggle('off',!on)}</script>
+</body></html>
